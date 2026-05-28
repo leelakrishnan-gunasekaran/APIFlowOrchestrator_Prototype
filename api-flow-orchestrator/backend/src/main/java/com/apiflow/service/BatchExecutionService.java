@@ -61,7 +61,7 @@ public class BatchExecutionService {
         
         // Create execution run record
         ApiGroupExecutionRun executionRun = new ApiGroupExecutionRun();
-        executionRun.setApiGroupId(groupId);
+        executionRun.setApiGroup(apiGroup);
         executionRun.setTotalNodes(nodes.size());
         executionRun.setExecutedAt(LocalDateTime.now());
         
@@ -336,11 +336,11 @@ public class BatchExecutionService {
     }
     
     public List<ApiGroupExecutionRun> getRunsByGroup(Long groupId) {
-        return executionRunRepository.findByApiGroupIdOrderByExecutedAtDesc(groupId);
+        return executionRunRepository.findByApiGroup_IdOrderByExecutedAtDesc(groupId);
     }
     
     public List<ApiGroupExecutionRun> getRecentRuns(Long groupId) {
-        return executionRunRepository.findTop10ByApiGroupIdOrderByExecutedAtDesc(groupId);
+        return executionRunRepository.findTop10ByApiGroup_IdOrderByExecutedAtDesc(groupId);
     }
     
     public Optional<ApiGroupExecutionRun> getRunById(Long runId) {

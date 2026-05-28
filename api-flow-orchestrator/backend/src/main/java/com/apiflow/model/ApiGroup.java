@@ -42,6 +42,14 @@ public class ApiGroup {
     @JsonManagedReference("apigroup-authprofile")
     private AuthProfile authProfile;
     
+    @OneToMany(mappedBy = "apiGroup", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference("apigroup-executionruns")
+    private List<ApiGroupExecutionRun> executionRuns = new ArrayList<>();
+    
+    @OneToMany(mappedBy = "apiGroup", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonManagedReference("apigroup-bulktestruns")
+    private List<BulkTestRun> bulkTestRuns = new ArrayList<>();
+    
     @Column(name = "created_at")
     private LocalDateTime createdAt;
     

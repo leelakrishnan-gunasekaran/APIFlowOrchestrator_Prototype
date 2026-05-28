@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -20,8 +21,10 @@ public class BulkTestRun {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     
-    @Column(name = "api_group_id", nullable = false)
-    private Long apiGroupId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "api_group_id", nullable = false)
+    @JsonBackReference("apigroup-bulktestruns")
+    private ApiGroup apiGroup;
     
     @Column(name = "file_name")
     private String fileName;

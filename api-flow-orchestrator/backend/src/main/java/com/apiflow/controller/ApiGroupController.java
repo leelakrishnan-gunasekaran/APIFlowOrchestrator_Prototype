@@ -56,8 +56,12 @@ public class ApiGroupController {
     
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteApiGroup(@PathVariable Long id) {
-        apiGroupService.deleteApiGroup(id);
-        return ResponseEntity.noContent().build();
+        try {
+            apiGroupService.deleteApiGroup(id);
+            return ResponseEntity.noContent().build();
+        } catch (RuntimeException e) {
+            return ResponseEntity.notFound().build();
+        }
     }
     
     @GetMapping("/{id}/nodes")

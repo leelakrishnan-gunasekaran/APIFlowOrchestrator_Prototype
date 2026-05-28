@@ -68,7 +68,7 @@ public class BulkTestService {
         
         // Create bulk test run
         BulkTestRun bulkTestRun = new BulkTestRun();
-        bulkTestRun.setApiGroupId(apiGroupId);
+        bulkTestRun.setApiGroup(apiGroup);
         bulkTestRun.setFileName(fileData.getFileName());
         bulkTestRun.setTotalTests(fileData.getTotalRows());
         bulkTestRun.setStatus("RUNNING");
@@ -312,14 +312,14 @@ public class BulkTestService {
      * Get all bulk test runs for an API group
      */
     public List<BulkTestRun> getRunsByApiGroup(Long apiGroupId) {
-        return bulkTestRunRepository.findByApiGroupIdOrderByStartedAtDesc(apiGroupId);
+        return bulkTestRunRepository.findByApiGroup_IdOrderByStartedAtDesc(apiGroupId);
     }
     
     /**
      * Get recent bulk test runs for an API group
      */
     public List<BulkTestRun> getRecentRuns(Long apiGroupId) {
-        return bulkTestRunRepository.findTop10ByApiGroupIdOrderByStartedAtDesc(apiGroupId);
+        return bulkTestRunRepository.findTop10ByApiGroup_IdOrderByStartedAtDesc(apiGroupId);
     }
     
     /**

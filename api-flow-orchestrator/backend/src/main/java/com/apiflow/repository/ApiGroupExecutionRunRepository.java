@@ -7,8 +7,8 @@ import java.util.List;
 
 @Repository
 public interface ApiGroupExecutionRunRepository extends JpaRepository<ApiGroupExecutionRun, Long> {
-    List<ApiGroupExecutionRun> findByApiGroupIdOrderByExecutedAtDesc(Long apiGroupId);
-    List<ApiGroupExecutionRun> findTop10ByApiGroupIdOrderByExecutedAtDesc(Long apiGroupId);
+    List<ApiGroupExecutionRun> findByApiGroup_IdOrderByExecutedAtDesc(Long apiGroupId);
+    List<ApiGroupExecutionRun> findTop10ByApiGroup_IdOrderByExecutedAtDesc(Long apiGroupId);
 }
 
 // Made with Bob

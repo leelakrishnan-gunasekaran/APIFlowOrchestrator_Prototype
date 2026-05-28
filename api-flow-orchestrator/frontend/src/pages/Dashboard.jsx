@@ -38,6 +38,11 @@ function Dashboard() {
     mutationFn: (id) => apiGroupService.delete(id),
     onSuccess: () => {
       queryClient.invalidateQueries(['apiGroups']);
+      alert('API Group deleted successfully!');
+    },
+    onError: (error) => {
+      console.error('Delete error:', error);
+      alert(`Failed to delete API Group: ${error.response?.data?.message || error.message}`);
     },
   });
 

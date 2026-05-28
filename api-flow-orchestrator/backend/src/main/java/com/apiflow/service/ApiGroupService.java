@@ -54,7 +54,20 @@ public class ApiGroupService {
     @Transactional
     public void deleteApiGroup(Long id) {
         log.info("Deleting API Group: {}", id);
-        apiGroupRepository.deleteById(id);
+        
+        // Check if the group exists before deleting
+        if (!apiGroupRepository.existsById(id)) {
+            log.error("API Group not found: {}", id);
+            throw new RuntimeException("API Group not found: " + id);
+        }
+        
+        try {
+            apiGroupRepository.deleteById(id);
+            log.info("Successfully deleted API Group: {}", id);
+        } catch (Exception e) {
+            log.error("Error deleting API Group: {}", id, e);
+            throw new RuntimeException("Failed to delete API Group: " + e.getMessage(), e);
+        }
     }
     
     public List<ApiNode> getApiNodesByGroupId(Long apiGroupId) {

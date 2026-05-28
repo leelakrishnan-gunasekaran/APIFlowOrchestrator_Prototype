@@ -15,12 +15,12 @@ public interface BulkTestRunRepository extends JpaRepository<BulkTestRun, Long> 
     /**
      * Find all bulk test runs for a specific API group
      */
-    List<BulkTestRun> findByApiGroupIdOrderByStartedAtDesc(Long apiGroupId);
+    List<BulkTestRun> findByApiGroup_IdOrderByStartedAtDesc(Long apiGroupId);
     
     /**
      * Find recent bulk test runs for a specific API group
      */
-    List<BulkTestRun> findTop10ByApiGroupIdOrderByStartedAtDesc(Long apiGroupId);
+    List<BulkTestRun> findTop10ByApiGroup_IdOrderByStartedAtDesc(Long apiGroupId);
     
     /**
      * Find bulk test runs by status
@@ -30,7 +30,7 @@ public interface BulkTestRunRepository extends JpaRepository<BulkTestRun, Long> 
     /**
      * Find bulk test runs by API group and status
      */
-    List<BulkTestRun> findByApiGroupIdAndStatusOrderByStartedAtDesc(Long apiGroupId, String status);
+    List<BulkTestRun> findByApiGroup_IdAndStatusOrderByStartedAtDesc(Long apiGroupId, String status);
     
     /**
      * Find bulk test runs within a date range
@@ -46,17 +46,17 @@ public interface BulkTestRunRepository extends JpaRepository<BulkTestRun, Long> 
     /**
      * Count total bulk test runs for an API group
      */
-    long countByApiGroupId(Long apiGroupId);
+    long countByApiGroup_Id(Long apiGroupId);
     
     /**
      * Count bulk test runs by status for an API group
      */
-    long countByApiGroupIdAndStatus(Long apiGroupId, String status);
+    long countByApiGroup_IdAndStatus(Long apiGroupId, String status);
     
     /**
      * Get average pass rate for an API group
      */
-    @Query("SELECT AVG((b.passedTests * 100.0) / b.totalTests) FROM BulkTestRun b WHERE b.apiGroupId = :apiGroupId AND b.totalTests > 0")
+    @Query("SELECT AVG((b.passedTests * 100.0) / b.totalTests) FROM BulkTestRun b WHERE b.apiGroup.id = :apiGroupId AND b.totalTests > 0")
     Double getAveragePassRateByApiGroupId(@Param("apiGroupId") Long apiGroupId);
 }
 
